@@ -1,0 +1,144 @@
+/* Custom styles for TensorForge documentation */
+
+/* Brand colors */
+:root {
+    --tensorforge-primary: #6366f1;
+    --tensorforge-secondary: #8b5cf6;
+    --tensorforge-accent: #06b6d4;
+    --tensorforge-dark: #1e293b;
+    --tensorforge-light: #f8fafc;
+}
+
+/* Header styling */
+.wy-side-nav-search {
+    background-color: var(--tensorforge-primary);
+}
+
+.wy-side-nav-search input[type="text"] {
+    border-color: var(--tensorforge-secondary);
+}
+
+/* Navigation styling */
+.wy-nav-side {
+    background-color: var(--tensorforge-dark);
+}
+
+.wy-menu-vertical a {
+    color: #b0b0b0;
+}
+
+.wy-menu-vertical a:hover {
+    background-color: var(--tensorforge-primary);
+    color: white;
+}
+
+/* Content styling */
+.wy-content-for-layout {
+    background-color: var(--tensorforge-light);
+}
+
+/* Code blocks */
+.highlight {
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+}
+
+.highlight pre {
+    background-color: transparent;
+}
+
+/* Admonitions */
+.admonition {
+    border-radius: 6px;
+    border-left: 4px solid var(--tensorforge-primary);
+}
+
+.admonition-title {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--tensorforge-primary);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--tensorforge-primary);
+    border-color: var(--tensorforge-primary);
+    color: white;
+    border-radius: 6px;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--tensorforge-secondary);
+    border-color: var(--tensorforge-secondary);
+    color: white;
+    text-decoration: none;
+}
+
+/* Tables */
+.wy-table-responsive table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.wy-table-responsive th {
+    background-color: var(--tensorforge-primary);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.wy-table-responsive td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .wy-nav-side {
+        width: 100%;
+        position: relative;
+    }
+    
+    .wy-content-for-layout {
+        margin-left: 0;
+    }
+}
+
+/* Custom classes */
+.tensorforge-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: var(--tensorforge-accent);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.performance-metric {
+    background-color: #f0f9ff;
+    border: 1px solid #0ea5e9;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.performance-metric h4 {
+    color: #0ea5e9;
+    margin-top: 0;
+}
+
+/* Syntax highlighting */
+.highlight .k { color: #d73a49; } /* Keyword */
+.highlight .s { color: #032f62; } /* String */
+.highlight .n { color: #005cc5; } /* Name */
+.highlight .o { color: #d73a49; } /* Operator */
+.highlight .p { color: #24292e; } /* Punctuation */
+.highlight .c1 { color: #6a737d; } /* Comment */
+.highlight .mi { color: #005cc5; } /* Number */ 

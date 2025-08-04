@@ -1,0 +1,251 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensorforge"
+dynamic = ["version"]
+description = "Quantum-Inspired Neural Network Compression using Matrix Product Operators"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "TensorForge Contributors", email = "contributors@tensorforge.ai"}
+]
+maintainers = [
+    {name = "TensorForge Maintainers", email = "maintainers@tensorforge.ai"}
+]
+keywords = [
+    "neural-network-compression",
+    "matrix-product-operators", 
+    "tensor-networks",
+    "quantum-inspired",
+    "model-optimization",
+    "transformer-compression",
+    "llm-compression",
+    "pytorch",
+    "machine-learning",
+    "deep-learning"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: PyTorch",
+    "Typing :: Typed",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "torchaudio>=2.0.0",
+    "tensornetwork>=0.4.0",
+    "opt-einsum>=3.3.0",
+    "numpy>=1.21.0",
+    "scipy>=1.7.0",
+    "scikit-learn>=1.0.0",
+    "tqdm>=4.62.0",
+    "pyyaml>=6.0",
+    "click>=8.0.0",
+    "rich>=12.0.0",
+    "pydantic>=1.10.0",
+    "loguru>=0.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-benchmark>=4.0.0",
+    "pytest-mock>=3.8.0",
+    "pytest-xdist>=3.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+    "types-PyYAML>=6.0.0",
+    "types-requests>=2.28.0",
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+    "sphinx-autodoc-typehints>=1.23.0",
+    "myst-parser>=1.0.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+    "notebook>=6.5.0",
+    "ipython>=8.0.0",
+    "jedi>=0.18.0",
+    "memory-profiler>=0.60.0",
+    "line-profiler>=4.0.0",
+    "bandit>=1.7.0",
+    "safety>=2.3.0",
+    "build>=0.10.0",
+    "twine>=4.0.0",
+    "wheel>=0.40.0",
+    "bump2version>=1.0.0",
+    "tox>=4.0.0",
+    "coverage>=7.0.0",
+]
+gpu = ["torch>=2.0.0+cu118"]
+tensorflow = ["tensorflow>=2.10.0"]
+huggingface = ["transformers>=4.20.0", "datasets>=2.0.0"]
+visualization = ["matplotlib>=3.5.0", "plotly>=5.0.0"]
+mobile = ["onnx>=1.12.0", "onnxruntime>=1.12.0"]
+all = [
+    "torch>=2.0.0+cu118",
+    "tensorflow>=2.10.0",
+    "transformers>=4.20.0",
+    "datasets>=2.0.0",
+    "matplotlib>=3.5.0",
+    "plotly>=5.0.0",
+    "onnx>=1.12.0",
+    "onnxruntime>=1.12.0",
+]
+
+[project.scripts]
+tensorforge = "tensorforge.cli:main"
+tf-compress = "tensorforge.cli:compress_model"
+tf-analyze = "tensorforge.cli:analyze_model"
+
+[project.urls]
+Homepage = "https://github.com/tensorforge/tensorforge"
+Documentation = "https://tensorforge.readthedocs.io/"
+Repository = "https://github.com/tensorforge/tensorforge"
+"Bug Tracker" = "https://github.com/tensorforge/tensorforge/issues"
+Discussions = "https://github.com/tensorforge/tensorforge/discussions"
+Changelog = "https://github.com/tensorforge/tensorforge/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = {attr = "tensorforge.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["tensorforge*"]
+
+[tool.setuptools.package-data]
+"tensorforge" = ["py.typed", "*.pyi", "**/*.pyi"]
+
+# Black configuration
+[tool.black]
+line-length = 88
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# isort configuration
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["tensorforge"]
+known_third_party = ["torch", "numpy", "scipy", "tensornetwork"]
+
+# mypy configuration
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "tensornetwork.*",
+    "opt_einsum.*",
+    "torch.*",
+    "torchvision.*",
+    "torchaudio.*",
+]
+ignore_missing_imports = true
+
+# pytest configuration
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "benchmark: marks tests as performance benchmarks",
+    "gpu: marks tests that require GPU",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# coverage configuration
+[tool.coverage.run]
+source = ["tensorforge"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/env/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+# bandit configuration
+[tool.bandit]
+exclude_dirs = ["tests", "docs"]
+skips = ["B101", "B601"]
+
+# bump2version configuration
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+tag = true
+parse = (?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)
+serialize = {major}.{minor}.{patch}
+
+[tool.bumpversion.file:setup.py]
+search = version="{current_version}"
+replace = version="{new_version}"
+
+[tool.bumpversion.file:tensorforge/__init__.py]
+search = __version__ = "{current_version}"
+replace = __version__ = "{new_version}" 
